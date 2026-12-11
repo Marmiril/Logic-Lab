@@ -23,6 +23,21 @@
       <!-- User input and operation controls -->
       <aside class="control-panel">
         <h2>Control Panel</h2>
+
+        <!-- Matrix dimension controls -->
+        <div class="matrix-config">
+          <label for="rows">ROWS</label>
+          <input label="number" id="rows" min="1" max="20" value="4">
+
+          <label for="columns">COLUMNS</label>
+          <input label="number" id="columns" min="1" max="20" value="4">
+
+          <button id="generate-matrix" type="button">
+            MATRIX GENERATION
+          </button>
+        </div>
+
+
       </aside>
 
       <!-- Visual representation of algorithm results -->
