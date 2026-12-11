@@ -14,6 +14,14 @@ generateButton.addEventListener('click', () => {
     const rows = rowsInput.valueAsNumber;
     const columns = columnsInput.valueAsNumber;
 
-    console.log('Rows:', rows);
-    console.log('Columns:', columns);
+    if (
+        !Number.isInteger(rows) ||
+        !Number.isInteger(columns) ||
+        rows < 1 || rows > 20 ||
+        columns < 1 || columns > 20
+    ) {
+        alert('Invalid matrix dimension');
+    }
+
+
 });
