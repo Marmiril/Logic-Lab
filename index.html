@@ -32,7 +32,7 @@
           <label for="columns">COLUMNS</label>
           <input type="number" id="columns" min="1" max="20" value="4">
 
-          <button id="generate-matrix" type="button">
+          <button id="generateMatrix" type="button">
             MATRIX GENERATION
           </button>
         </div>
@@ -42,6 +42,8 @@
       <!-- Visual representation of algorithm results -->
       <section class="visualization-panel">
         <h2>Visualization Panel</h2>
+        <!-- Container for dinamically generated matrix cells -->
+        <div id="matrixContainer" class="matrix-grid"></div>
       </section>
 
     </main>

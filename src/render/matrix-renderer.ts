@@ -29,7 +29,7 @@ export class MatrixRenderer {
             for (let col = 0; col < grid[row].length; col++) {
                 const cell = document.createElement('div');
 
-                cell.classList.add('matrix.cell');
+                cell.classList.add('matrix-cell');
                 cell.textContent = String(grid[row][col]);
 
                 this.container.appendChild(cell);
