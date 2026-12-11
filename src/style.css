@@ -17,3 +17,27 @@
 #app {
     min-height: 100vh;
 }
+
+/* APPLICATION HEADER */
+.app-header {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+/* Two column workspace layout */
+.workspace {
+  display: grid;
+  grid-template-columns: 3fr 7fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Shared panel appearance */
+.control-panel,
+.visualization-panel {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  min-height: 75vh;
+}
