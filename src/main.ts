@@ -1,5 +1,6 @@
 import './style.css';
 import { Matrix } from './models/matrix';
+import { MatrixRenderer } from './render/matrix-renderer';
 
 // Retrieve matrix dimensions inputs from the DOM.
 const rowsInput = document.querySelector<HTMLInputElement>('#rows');
@@ -8,7 +9,13 @@ const columnsInput = document.querySelector<HTMLInputElement>('#columns');
 // Retrieve the matrix generation button 
 const generateButton = document.querySelector<HTMLButtonElement>('#generateMatrix');
 
-if (!rowsInput || !columnsInput || !generateButton) { throw new Error('Unable to initialize matrix controls.'); }
+/* Retireve the matrix visualization container.*/
+const matrixContainer = document.querySelector<HTMLDivElement>('#matrixContainer');
+
+if (!rowsInput || !columnsInput || !generateButton || !matrixContainer) { throw new Error('Unable to initialize matrix controls.'); }
+
+// Initialize the matrix renderer
+const renderer = new MatrixRenderer(matrixContainer);
 
 // Retrieve matrix dimesions when the button is clicked
 generateButton.addEventListener('click', () => {
@@ -26,6 +33,10 @@ generateButton.addEventListener('click', () => {
 
     // Create  matrix using the selected dimension.
     const matrix = new Matrix(rows, cols,);
+
+    // Render the generated matrix
+    renderer.render(matrix);
+
 
     // Inspect the generated gird
     console.table(matrix.getGrid());
