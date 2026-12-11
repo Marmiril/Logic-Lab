@@ -41,3 +41,24 @@
   padding: 1.5rem;
   min-height: 75vh;
 }
+
+/* Matrix configuration layout */
+.matrix-config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Matrix configuration controls */
+.matrix-config input,
+.matrix-config button {
+  padding: 0.75rem;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.matrix-config button {
+  cursor: pointer;
+}
