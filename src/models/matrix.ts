@@ -15,10 +15,8 @@ export class Matrix {
         this.rows = rows;
         this.cols = cols;
         this.grid = this.createGrid();
-    }
-        
+    }       
     
-
     // Creates a matrix initialized with zeros.
     private createGrid(): number[][] {
         return Array.from(
@@ -31,7 +29,17 @@ export class Matrix {
     }
 
     // Returns the current matrix.
-    public getGrid(): number[][] {
-        return this.grid;
+    public getGrid(): number[][] { return this.grid; }
+
+    // Chex whether coordinates are within the matrx boundaries
+    public isInside(row: number, col: number): boolean {
+        return (
+            Number.isInteger(row) &&
+            Number.isInteger(col) &&
+            row >= 0 &&
+            col >= 0 &&
+            row < this.rows &&
+            col < this.cols
+        );
     }
 }

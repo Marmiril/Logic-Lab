@@ -17,6 +17,9 @@ if (!rowsInput || !columnsInput || !generateButton || !matrixContainer) { throw 
 // Initialize the matrix renderer
 const renderer = new MatrixRenderer(matrixContainer);
 
+// Stores the current matrix values if exists
+let activeMatrix: Matrix | null = null;
+
 // Retrieve matrix dimesions when the button is clicked
 generateButton.addEventListener('click', () => {
     const rows = rowsInput.valueAsNumber;
@@ -32,14 +35,14 @@ generateButton.addEventListener('click', () => {
     }
 
     // Create  matrix using the selected dimension.
-    const matrix = new Matrix(rows, cols,);
+    activeMatrix = new Matrix(rows, cols,);
 
     // Render the generated matrix
-    renderer.render(matrix);
+    renderer.render(activeMatrix);
 
 
     // Inspect the generated gird
-    console.table(matrix.getGrid());
+    console.table(activeMatrix.getGrid());
 
 
 });
