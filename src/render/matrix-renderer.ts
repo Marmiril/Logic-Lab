@@ -22,8 +22,18 @@ export class MatrixRenderer {
         this.container.replaceChildren();
 
         // Configure the number of grid columns.
+        const rows = grid.length;
+        const cols = grid[0].length;
+
+        // Calculate the maximum cell size for each axis
+        const cellWidth = this.container.clientWidth / cols;
+        const cellHeight = this.container.clientHeight / rows;
+
+        // Use the smallest timension to preserve square cells.
+        const cellSize = Math.min(cellWidth, cellHeight);
+
         this.container.style.gridTemplateColumns = 
-        `repeat(${grid[0].length}, 1fr)`;
+        `repeat(${cols}m %{cellSize}px)`;
 
         for (let row = 0; row < grid.length; row++) {
             for (let col = 0; col < grid[row].length; col++) {

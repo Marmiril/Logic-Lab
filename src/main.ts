@@ -32,6 +32,7 @@ generateButton.addEventListener('click', () => {
         cols < 1 || cols > 20
     ) {
         alert('Invalid matrix dimension');
+        return;
     }
 
     // Create  matrix using the selected dimension.
