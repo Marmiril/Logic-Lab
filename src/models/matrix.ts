@@ -42,4 +42,11 @@ export class Matrix {
             col < this.cols
         );
     }
+
+    // Updates the value o f a cell if its coordinates are valid.
+    public setCell(row: number, col: number, value: number): boolean {
+        if (!this.isInside(row, col)) { return false; }
+        this.grid[row][col] = value;
+        return true;
+    }
 }

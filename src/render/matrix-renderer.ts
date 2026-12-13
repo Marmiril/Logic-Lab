@@ -25,8 +25,8 @@ export class MatrixRenderer {
         const cols = grid[0].length;
 
         // Calculate the maximum cell size for each axis.
-        const cellWidth = this.container.clientWidth / cols;
-        const cellHeight = this.container.clientHeight / rows;
+        const cellWidth = this.container.clientWidth / (cols + (cols - 1) * 0.25);
+        const cellHeight = this.container.clientHeight / (rows + (rows - 1) * 0.25);
 
         // Use the smallest dimension to preserve square cells.
         const cellSize = Math.min(cellWidth, cellHeight);
