@@ -52,6 +52,18 @@ export class MatrixRenderer {
                 cell.classList.add('matrix-cell');
                 cell.value = String(grid[row][col]);
                 
+                // Update the matrix when the cell value changes
+                cell.addEventListener('change', () => {
+                    const value = cell.valueAsNumber;
+                    
+                    if (!Number.isFinite(value)) {
+                        cell.value = String(grid[row][col]);
+                        return
+                    }
+
+                    matrix.setCell(row, col, value);
+                });
+
                 this.container.appendChild(cell);
             }
         }
