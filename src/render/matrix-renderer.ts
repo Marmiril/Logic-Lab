@@ -31,8 +31,16 @@ export class MatrixRenderer {
         // Use the smallest dimension to preserve square cells.
         const cellSize = Math.min(cellWidth, cellHeight);
 
+        // Set the gap relative to the cell size.
+        const gap = cellSize * 0.25;
+
+        this.container.style.gap = `${gap}px`;
+
         this.container.style.gridTemplateColumns =
             `repeat(${cols}, ${cellSize}px)`;
+
+        this.container.style.gridTemplateRows = 
+            `repeat(${rows}, ${cellSize}px)`;
 
         for (let row = 0; row < grid.length; row++) {
             for (let col = 0; col < grid[row].length; col++) {
