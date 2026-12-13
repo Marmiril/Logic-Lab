@@ -44,11 +44,14 @@ export class MatrixRenderer {
 
         for (let row = 0; row < grid.length; row++) {
             for (let col = 0; col < grid[row].length; col++) {
-                const cell = document.createElement('div');
 
+                // Create editable numeric cells
+                const cell = document.createElement('input');
+
+                cell.type = 'number';
                 cell.classList.add('matrix-cell');
-                cell.textContent = String(grid[row][col]);
-
+                cell.value = String(grid[row][col]);
+                
                 this.container.appendChild(cell);
             }
         }
