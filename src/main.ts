@@ -48,11 +48,11 @@ generateButton.addEventListener('click', () => {
 
     // Inspect the generated gird
     console.table(activeMatrix.getGrid());
+});
 
     // Retrieve the selected exercise when the run button is clicked.
-    runExerciseButton.addEventListener('click', () => {
-        const selectedExercise = exerciseSelect.value;
-        console.log(selectedExercise);
-    })
-
+    
+runExerciseButton.addEventListener('click', () => {
+    const selectedExercise = exerciseSelect.value;
+    console.log(selectedExercise);
 });
