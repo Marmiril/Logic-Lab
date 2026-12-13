@@ -6,5 +6,7 @@
 export function descendingSequence(n: number): number[] {
     const result: number[] = [];
 
-    for (int i = n; i > 0; i--) { result.push(i); }
+    for (let i = n; i > 0; i--) { result.push(i); }
+
+    return result;
 }
