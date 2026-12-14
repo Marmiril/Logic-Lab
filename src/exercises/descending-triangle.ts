@@ -8,5 +8,6 @@ export function descendingTriangle(n: number): string[] {
         }
         result.push(line);
     }
+    console.log(result.join('\n'));
     return result;
 }
