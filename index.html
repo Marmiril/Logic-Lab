@@ -22,7 +22,23 @@
 
       <!-- User input and operation controls -->
       <aside class="control-panel">
-        <h2>Control Panel</h2>
+        <h2>Mother Matrix Panel</h2>
+
+
+
+        <div class="exercise-config">
+          <label for="exerciseSelect">EXERCISE</label>
+
+          <select id="exerciseSelect">
+            <option value="standard">Standard matrix</option>
+            <option value="ascending">Ascending sequence</option>
+            <option value="descendig">Descending sequence</option>
+            <option value="ascendingTriangle">Ascending Triangle</option>
+            <option value="descendingTriangle">Descending Triangle</option>
+            <option value="pyramid">Pyramid</option>
+          </select>
+
+        </div>
 
         <!-- Matrix dimension controls -->
         <div class="matrix-config">
@@ -35,22 +51,6 @@
           <button id="generateMatrix" type="button">
             MATRIX GENERATION
           </button>
-        </div>
-
-        <div class="exercise-config">
-          <label for="exerciseSelect">EXERCISE</label>
-
-          <select id="exerciseSelect">
-            <option value="ascending">Ascending sequence</option>
-            <option value="descendig">Descending sequence</option>
-            <option value="triangle">Triangle</option>
-            <option value="pyramid">Pyramid</option>
-          </select>
-
-          <button id="runExercise" type="button">
-            RUN!
-          </button>
-
         </div>
 
       </aside>

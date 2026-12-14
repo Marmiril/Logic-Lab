@@ -3,7 +3,7 @@ export function descendingTriangle(n: number): string[] {
     for (let i = n; i >= 0; i--){
         let line: string = "";
         
-        for (let j = n; j > 0; j--){
+        for (let j = i; j > 0; j--){
             line += '*';
         }
         result.push(line);

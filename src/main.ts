@@ -1,6 +1,7 @@
 import './style.css';
 import { Matrix } from './models/matrix';
 import { MatrixRenderer } from './render/matrix-renderer';
+import { descendingTriangle } from './exercises/descending-triangle';
 
 // Retrieve matrix dimensions inputs from the DOM.
 const rowsInput = document.querySelector<HTMLInputElement>('#rows');
@@ -56,3 +57,5 @@ runExerciseButton.addEventListener('click', () => {
     const selectedExercise = exerciseSelect.value;
     console.log(selectedExercise);
 });
+
+descendingTriangle(5);
