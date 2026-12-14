@@ -20,7 +20,7 @@ const matrixContainer = document.querySelector<HTMLDivElement>('#matrixContainer
 
 // Retrieve exercise selection controls
 const exerciseSelect = document.querySelector<HTMLSelectElement>('#exerciseSelect');
-const runExerciseButton = document.querySelector<HTMLButtonElement>('#runExercise');
+const runExerciseButton = document.querySelector<HTMLButtonElement>('#generateMatrix');
 
 if (!rowsInput || !columnsInput || !generateButton || !matrixContainer || !exerciseSelect || !runExerciseButton) { throw new Error('Unable to initialize matrix controls.'); }
 
@@ -34,6 +34,16 @@ let activeMatrix: Matrix | null = null;
 generateButton.addEventListener('click', () => {
     const rows = rowsInput.valueAsNumber;
     const cols = columnsInput.valueAsNumber;
+
+    if (
+        !Number.isInteger(rows) ||
+        !Number.isInteger(cols) ||
+        rows < 1 || rows > 20 ||
+        cols < 1 || cols > 20
+    ) {
+        alert('Invalid matrix dimension');
+        return;
+    }    
 
     const exercise = exerciseSelect.value;
 
@@ -57,18 +67,10 @@ generateButton.addEventListener('click', () => {
             console.warn('Unknown exercise');
     }
 
-    if (
-        !Number.isInteger(rows) ||
-        !Number.isInteger(cols) ||
-        rows < 1 || rows > 20 ||
-        cols < 1 || cols > 20
-    ) {
-        alert('Invalid matrix dimension');
-        return;
-    }
+
 
     // Create  matrix using the selected dimension.
-    activeMatrix = new Matrix(rows, cols,);
+   // activeMatrix = new Matrix(rows, cols,);
 
     // Render the generated matrix
     renderer.render(activeMatrix);
@@ -82,4 +84,3 @@ runExerciseButton.addEventListener('click', () => {
     console.log(selectedExercise);
 });
 
-descendingTriangle(5);
