@@ -1,6 +1,6 @@
 export function descendingTriangle(n: number): string[] {
     const result: string[] = [];
-    for (let i = n; i >= 0; i--){
+    for (let i = n; i > 0; i--){
         let line: string = "";
         
         for (let j = i; j > 0; j--){
