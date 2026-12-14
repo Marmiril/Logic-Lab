@@ -66,6 +66,32 @@ export class MatrixRenderer {
         }
     } 
 
+    public renderPattern(pattern: string[]): void {
+
+        // Removes previous results if the pattern is empty
+        if (pattern.length === 0) { this.container.replaceChildren();
+            return;
+        }
+         
+        // Pattern dimension;
+        const rows = pattern.length;
+        const cols = Math.max(...pattern.map(line => line.length));
+
+        this.configureGrid(rows, cols);
+
+        // Iterate through rows and columns.
+        for (let row = 0; row < rows; row++) {
+            for(let col = 0; col < cols; col++) {
+                const cell = document.createElement('div');
+                cell.classList.add('matrix-cell');
+                cell.textContent = (pattern[row][col]);
+                this.container.appendChild(cell);
+            }
+        }
+
+
+    }
+
     public render(result: Matrix | string[] | number[]): void {
         if (result instanceof Matrix) { this.renderStandardMatrix(result); }
         else if (this.isNumericSequence(result)) { this.renderSequence(result); }
@@ -100,6 +126,4 @@ export class MatrixRenderer {
     private isNumericSequence(result: number[] | string[]): result is number[] {
         return result.every(value => typeof value === 'number');
     }
-
-    private renderPattern()
 }
