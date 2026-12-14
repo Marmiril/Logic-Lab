@@ -15,7 +15,7 @@ export class MatrixRenderer {
     constructor(container: HTMLElement) { this.container = container; }
 
     // Render the current matrix
-    public render(result: Matrix | number[] | string[]): void {
+    public renderStandardMatrix(matrix: Matrix): void {
         const grid = matrix.getGrid();
 
         // Remove previously rendered cells.
@@ -67,5 +67,9 @@ export class MatrixRenderer {
                 this.container.appendChild(cell);
             }
         }
+    }
+
+    public render(result: Matrix | string[] | number[]): void {
+        if (result instanceof Matrix) { this.renderStandardMatrix(result); }
     }
 }
