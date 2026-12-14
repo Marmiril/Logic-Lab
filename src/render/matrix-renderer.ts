@@ -23,17 +23,52 @@ export class MatrixRenderer {
 
         this.configureGrid(rows, cols)
 
-    
-    
+/*        for (let row = 0; row < grid.length; row++) {
+            for (let col = 0; col < grid[row].length; col++) {
+
+                // Create editable numeric cells
+                const cell = document.createElement('input');
+
+                cell.type = 'number';
+                cell.classList.add('matrix-cell');
+                cell.value = String(grid[row][col]);
+                
+                // Update the matrix when the cell value changes
+                cell.addEventListener('change', () => {
+                    const value = cell.valueAsNumber;
+                    
+                    if (!Number.isFinite(value)) {
+                        cell.value = String(grid[row][col]);
+                        return
+                    }
+
+                    matrix.setCell(row, col, value);
+                });
+
+                this.container.appendChild(cell);
+            }           
+        }
+*/            
     }
 
     public renderSequence(sequence: number[]): void {
+        // Configure single-row grid
+        this.configureGrid(1, sequence.length);
 
+        // Create cell for each number
+        for (let i = 0; i < sequence.length; i++) {
+            const cell = document.createElement('div');
+            
+            cell.classList.add('matrix-cell');
+            cell.textContent = String(sequence[i]);
+
+            this.container.appendChild(cell);
+        }
     } 
 
     public render(result: Matrix | string[] | number[]): void {
         if (result instanceof Matrix) { this.renderStandardMatrix(result); }
-        if (result instanceof string) { 
+        if (result instanceof String) { this.renderSequence(result);
             
         }
     }
