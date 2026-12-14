@@ -30,6 +30,8 @@ const renderer = new MatrixRenderer(matrixContainer);
 // Stores the current matrix values if exists
 let activeMatrix: Matrix | null = null;
 
+let result: Matrix | number[] | string[];
+
 // Retrieve matrix dimesions when the button is clicked
 generateButton.addEventListener('click', () => {
     const rows = rowsInput.valueAsNumber;
@@ -49,31 +51,26 @@ generateButton.addEventListener('click', () => {
 
     switch (exercise) {
         case 'standard':
-            activeMatrix = new Matrix(rows, cols);
+            result = activeMatrix = new Matrix(rows, cols);
             break;
         case 'ascending':
-            ascendingSequence(rows);
+            result = ascendingSequence(rows);
             break;
         case 'descending':
-            descendingSequence(rows);
+            result = descendingSequence(rows);
             break;
         case 'ascendingTriangle':
-            ascendingTriangle(rows)
+            result = ascendingTriangle(rows)
             break;
         case 'descendingTriangle':
-            descendingTriangle(rows);
+            result = descendingTriangle(rows);
             break;
         default:
             console.warn('Unknown exercise');
     }
 
-
-
-    // Create  matrix using the selected dimension.
-   // activeMatrix = new Matrix(rows, cols,);
-
     // Render the generated matrix
-    renderer.render(activeMatrix);
+    renderer.render(result);
     console.table(activeMatrix.getGrid()); // Inspect the generated gird
 });
 
