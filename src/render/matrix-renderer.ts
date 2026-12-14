@@ -21,37 +21,14 @@ export class MatrixRenderer {
         const rows = grid.length;
         const cols = grid[0].length;
 
+        this.configureGrid(rows, cols)
 
-
-        for (let row = 0; row < grid.length; row++) {
-            for (let col = 0; col < grid[row].length; col++) {
-
-                // Create editable numeric cells
-                const cell = document.createElement('input');
-
-                cell.type = 'number';
-                cell.classList.add('matrix-cell');
-                cell.value = String(grid[row][col]);
-                
-                // Update the matrix when the cell value changes
-                cell.addEventListener('change', () => {
-                    const value = cell.valueAsNumber;
-                    
-                    if (!Number.isFinite(value)) {
-                        cell.value = String(grid[row][col]);
-                        return
-                    }
-
-                    matrix.setCell(row, col, value);
-                });
-
-                this.container.appendChild(cell);
-            }
-        }
+    
+    
     }
 
-    public renderSequence(n: number): void {
-        const grid = matrix.getGrid();
+    public renderSequence(sequence: number[]): void {
+
     } 
 
     public render(result: Matrix | string[] | number[]): void {
