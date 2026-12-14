@@ -84,7 +84,7 @@ export class MatrixRenderer {
             for(let col = 0; col < cols; col++) {
                 const cell = document.createElement('div');
                 cell.classList.add('matrix-cell');
-                cell.textContent = (pattern[row][col]);
+                cell.textContent = pattern[row][col] ?? '';
                 this.container.appendChild(cell);
             }
         }
