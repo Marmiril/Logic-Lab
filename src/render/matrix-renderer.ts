@@ -68,13 +68,12 @@ export class MatrixRenderer {
 
     public render(result: Matrix | string[] | number[]): void {
         if (result instanceof Matrix) { this.renderStandardMatrix(result); }
-        if (result instanceof String) { this.renderSequence(result);
-            
-        }
+        else if (this.isNumericSequence(result)) { this.renderSequence(result); }
     }
 
 
     ////////////////////// PRIVATE \\\\\\\\\\\\\\\\\\\\\
+
     private configureGrid(rows: number, cols: number): void {
         
         // Remove previous rendered cells
@@ -94,5 +93,10 @@ export class MatrixRenderer {
 
         this.container.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
         this.container.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
+    }
+
+    // Chex whether the array contains only nymbers
+    private isNumericSequence(result: number[] | string[]): result is number[] {
+        return result.every(value => typeof value === 'number');
     }
 }
