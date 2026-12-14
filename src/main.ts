@@ -30,6 +30,23 @@ generateButton.addEventListener('click', () => {
     const rows = rowsInput.valueAsNumber;
     const cols = columnsInput.valueAsNumber;
 
+    const exercise = exerciseSelect.value;
+
+    switch (exercise) {
+        case 'standard':
+            break;
+        case 'ascending':
+            break;
+        case 'descending':
+            break;
+        case 'ascendingTriangle':
+            break;
+        case 'descendingTriangle':
+            break;
+        default:
+            console.warn('Unknown exercise');
+    }
+
     if (
         !Number.isInteger(rows) ||
         !Number.isInteger(cols) ||
@@ -45,10 +62,7 @@ generateButton.addEventListener('click', () => {
 
     // Render the generated matrix
     renderer.render(activeMatrix);
-
-
-    // Inspect the generated gird
-    console.table(activeMatrix.getGrid());
+    console.table(activeMatrix.getGrid()); // Inspect the generated gird
 });
 
     // Retrieve the selected exercise when the run button is clicked.
