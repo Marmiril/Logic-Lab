@@ -1,7 +1,12 @@
 import './style.css';
 import { Matrix } from './models/matrix';
 import { MatrixRenderer } from './render/matrix-renderer';
-import { descendingTriangle } from './exercises/descending-triangle';
+import { 
+    ascendingSequence,
+    ascendingTriangle,
+    descendingSequence,  
+    descendingTriangle,
+ } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
 const rowsInput = document.querySelector<HTMLInputElement>('#rows');
@@ -34,14 +39,19 @@ generateButton.addEventListener('click', () => {
 
     switch (exercise) {
         case 'standard':
+            activeMatrix = new Matrix(rows, cols);
             break;
         case 'ascending':
+            ascendingSequence(rows);
             break;
         case 'descending':
+            descendingSequence(rows);
             break;
         case 'ascendingTriangle':
+            ascendingTriangle(rows)
             break;
         case 'descendingTriangle':
+            descendingTriangle(rows);
             break;
         default:
             console.warn('Unknown exercise');
