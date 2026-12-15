@@ -11,7 +11,7 @@ export function pyramid(n: number): string[] {
         let line: string = "";
         for (let j = n - i; j > 0; j--) { line += " "; }
         for (let h = 2 * i - 1; h > 0; h--) { line += "*"; }
-        for (let j = n - i; j > 0; j--) { line += " "; }    
+        // for (let j = n - i; j > 0; j--) { line += " "; }    
         result.push(line);
     }    
     return result;

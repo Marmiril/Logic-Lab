@@ -6,6 +6,7 @@ import {
     ascendingTriangle,
     descendingSequence,  
     descendingTriangle,
+    pyramid
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -72,6 +73,12 @@ generateButton.addEventListener('click', () => {
             };
             result = descendingTriangle(rows);
             break;
+        case 'pyramid':
+            if (!validateDimensions([rows])) {
+                alert('Invalid matrix dimension')
+                return;
+            }
+            result = pyramid(rows);
         default:
             console.warn('Unknown exercise');
     }
