@@ -3,4 +3,6 @@ export { ascendingTriangle } from './ascending-triangle';
 export { descendingSequence } from './descending-sequence';
 export { descendingTriangle } from './descending-triangle';
 export { pyramid } from './pyramid';
+export { invertedPyramid } from './inverted-pyramid';
+
 
