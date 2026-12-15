@@ -29,7 +29,7 @@ export class MatrixRenderer {
 
         this.configureGrid(rows, cols);
 
-/*        for (let row = 0; row < grid.length; row++) {
+       for (let row = 0; row < grid.length; row++) {
             for (let col = 0; col < grid[row].length; col++) {
 
                 // Create editable numeric cells
@@ -54,7 +54,7 @@ export class MatrixRenderer {
                 this.container.appendChild(cell);
             }           
         }
-*/            
+           
     }
     // Sequences
     public renderSequence(sequence: number[]): void {
