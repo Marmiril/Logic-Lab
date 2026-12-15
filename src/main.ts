@@ -73,3 +73,12 @@ generateButton.addEventListener('click', () => {
     console.log(selectedExercise);
 });
 
+// Checks whether all provided dimensions are valid
+function validateDimensions(dimensions: number[]): boolean {
+    for (let i = 0; i < dimensions.length; i++) {
+        const value = dimensions [i];
+
+        // Reject invalid dimensions
+        if (!Number.isInteger(value) || value < 1 || value > 20) { return false; }
+    }
+}
