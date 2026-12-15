@@ -48,24 +48,39 @@ generateButton.addEventListener('click', () => {
 
     switch (exercise) {
         case 'standard':
-            result = activeMatrix = new Matrix(rows, cols);
-            validateDimensions([rows, cols]);   
+            if (!validateDimensions([rows, cols])) {
+                alert('Invalid matrix dimension');
+                return;
+            }   
+            result = activeMatrix = new Matrix(rows, cols);            
             break;
         case 'ascending':
-            result = ascendingSequence (rows);
-            validateDimensions([cols]);
+            result = ascendingSequence (cols);
+            if (!validateDimensions([cols])) {
+                alert('Invalid matrix dimension');
+                return;
+            };
             break;
         case 'descending':
-            result = descendingSequence(rows);
-            validateDimensions([cols]);
+            if (!validateDimensions([cols])) {
+                alert('Invalid matrix dimension');
+                return;
+            };
+            result = descendingSequence(cols);            
             break;
         case 'ascendingTriangle':
-            result = ascendingTriangle (rows);
-            validateDimensions([rows]);
+            if (!validateDimensions([rows])) {
+                alert('Invalid matrix dimension');
+                return;
+            };
+            result = ascendingTriangle (rows);            
             break;
         case 'descendingTriangle':
+            if (!validateDimensions([rows])) {
+                alert('Invalid matrix dimension');
+                return;
+            };
             result = descendingTriangle(rows);
-            validateDimensions([rows]);
             break;
         default:
             console.warn('Unknown exercise');
@@ -89,10 +104,7 @@ function validateDimensions(dimensions: number[]): boolean {
         const value = dimensions[i];
 
         // Reject invalid dimensions
-        if (!Number.isInteger(value) || value < 1 || value > 20) {
-            alert('Invalid matrix dimension');
-            return false;
-        }
+        if (!Number.isInteger(value) || value < 1 || value > 20) { return false; }
     }
     return true;
 }
