@@ -79,6 +79,7 @@ generateButton.addEventListener('click', () => {
                 return;
             }
             result = pyramid(rows);
+            break;
         default:
             console.warn('Unknown exercise');
     }
