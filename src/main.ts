@@ -47,15 +47,25 @@ generateButton.addEventListener('click', () => {
     const exercise = exerciseSelect.value;
 
     switch (exercise) {
-        case 'standard'          : result = activeMatrix = new Matrix(rows, cols);
+        case 'standard':
+            result = activeMatrix = new Matrix(rows, cols);
+            validateDimensions([rows, cols]);   
             break;
-        case 'ascending'         : result = ascendingSequence (rows);
+        case 'ascending':
+            result = ascendingSequence (rows);
+            validateDimensions([cols]);
             break;
-        case 'descending'        : result = descendingSequence(rows);
+        case 'descending':
+            result = descendingSequence(rows);
+            validateDimensions([cols]);
             break;
-        case 'ascendingTriangle' : result = ascendingTriangle (rows);
+        case 'ascendingTriangle':
+            result = ascendingTriangle (rows);
+            validateDimensions([rows]);
             break;
-        case 'descendingTriangle': result = descendingTriangle(rows);
+        case 'descendingTriangle':
+            result = descendingTriangle(rows);
+            validateDimensions([rows]);
             break;
         default:
             console.warn('Unknown exercise');
@@ -76,9 +86,13 @@ generateButton.addEventListener('click', () => {
 // Checks whether all provided dimensions are valid
 function validateDimensions(dimensions: number[]): boolean {
     for (let i = 0; i < dimensions.length; i++) {
-        const value = dimensions [i];
+        const value = dimensions[i];
 
         // Reject invalid dimensions
-        if (!Number.isInteger(value) || value < 1 || value > 20) { return false; }
+        if (!Number.isInteger(value) || value < 1 || value > 20) {
+            alert('Invalid matrix dimension');
+            return false;
+        }
     }
+    return true;
 }
