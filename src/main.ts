@@ -34,16 +34,6 @@ generateButton.addEventListener('click', () => {
     const rows = rowsInput.valueAsNumber;
     const cols = columnsInput.valueAsNumber;
 
-    if (
-        !Number.isInteger(rows) ||
-        !Number.isInteger(cols) ||
-        rows < 1 || rows > 20 ||
-        cols < 1 || cols > 20
-    ) {
-        alert('Invalid matrix dimension');
-        return;
-    }    
-
     const exercise = exerciseSelect.value;
 
     switch (exercise) {
@@ -55,11 +45,11 @@ generateButton.addEventListener('click', () => {
             result = activeMatrix = new Matrix(rows, cols);            
             break;
         case 'ascending':
-            result = ascendingSequence (cols);
             if (!validateDimensions([cols])) {
                 alert('Invalid matrix dimension');
                 return;
             };
+            result = ascendingSequence (cols);
             break;
         case 'descending':
             if (!validateDimensions([cols])) {
