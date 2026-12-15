@@ -17,9 +17,9 @@ const generateButton    = document.querySelector<HTMLButtonElement>('#generateMa
 const matrixContainer   = document.querySelector<HTMLDivElement>   ('#matrixContainer');
 // Retrieve exercise selection controls
 const exerciseSelect    = document.querySelector<HTMLSelectElement>('#exerciseSelect');
-const runExerciseButton = document.querySelector<HTMLButtonElement>('#generateMatrix');
 
-if (!rowsInput || !columnsInput || !generateButton || !matrixContainer || !exerciseSelect || !runExerciseButton) { throw new Error('Unable to initialize matrix controls.'); }
+
+if (!rowsInput || !columnsInput || !generateButton || !matrixContainer || !exerciseSelect) { throw new Error('Unable to initialize matrix controls.'); }
 
 // Initialize the matrix renderer
 const renderer = new MatrixRenderer(matrixContainer);
@@ -68,7 +68,7 @@ generateButton.addEventListener('click', () => {
 
     // Retrieve the selected exercise when the run button is clicked.
     
-runExerciseButton.addEventListener('click', () => {
+generateButton.addEventListener('click', () => {
     const selectedExercise = exerciseSelect.value;
     console.log(selectedExercise);
 });
