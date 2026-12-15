@@ -9,17 +9,14 @@ import {
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
-const rowsInput = document.querySelector<HTMLInputElement>('#rows');
-const columnsInput = document.querySelector<HTMLInputElement>('#columns');
-
+const rowsInput         = document.querySelector<HTMLInputElement> ('#rows');
+const columnsInput      = document.querySelector<HTMLInputElement> ('#columns');
 // Retrieve the matrix generation button 
-const generateButton = document.querySelector<HTMLButtonElement>('#generateMatrix');
-
+const generateButton    = document.querySelector<HTMLButtonElement>('#generateMatrix');
 /* Retireve the matrix visualization container.*/
-const matrixContainer = document.querySelector<HTMLDivElement>('#matrixContainer');
-
+const matrixContainer   = document.querySelector<HTMLDivElement>   ('#matrixContainer');
 // Retrieve exercise selection controls
-const exerciseSelect = document.querySelector<HTMLSelectElement>('#exerciseSelect');
+const exerciseSelect    = document.querySelector<HTMLSelectElement>('#exerciseSelect');
 const runExerciseButton = document.querySelector<HTMLButtonElement>('#generateMatrix');
 
 if (!rowsInput || !columnsInput || !generateButton || !matrixContainer || !exerciseSelect || !runExerciseButton) { throw new Error('Unable to initialize matrix controls.'); }
@@ -50,20 +47,15 @@ generateButton.addEventListener('click', () => {
     const exercise = exerciseSelect.value;
 
     switch (exercise) {
-        case 'standard':
-            result = activeMatrix = new Matrix(rows, cols);
+        case 'standard'          : result = activeMatrix = new Matrix(rows, cols);
             break;
-        case 'ascending':
-            result = ascendingSequence(rows);
+        case 'ascending'         : result = ascendingSequence (rows);
             break;
-        case 'descending':
-            result = descendingSequence(rows);
+        case 'descending'        : result = descendingSequence(rows);
             break;
-        case 'ascendingTriangle':
-            result = ascendingTriangle(rows)
+        case 'ascendingTriangle' : result = ascendingTriangle (rows);
             break;
-        case 'descendingTriangle':
-            result = descendingTriangle(rows);
+        case 'descendingTriangle': result = descendingTriangle(rows);
             break;
         default:
             console.warn('Unknown exercise');

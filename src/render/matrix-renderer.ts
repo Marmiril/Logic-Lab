@@ -14,14 +14,20 @@ export class MatrixRenderer {
     
     constructor(container: HTMLElement) { this.container = container; }
 
-    // Render the current matrix
+    public render(result: Matrix | string[] | number[]): void {
+        if      (result instanceof Matrix)       { this.renderStandardMatrix(result); }
+        else if (this.isNumericSequence(result)) { this.renderSequence(result);       }
+        else                                     { this.renderPattern(result);        }
+    }
+
+    // Standard matrix
     public renderStandardMatrix(matrix: Matrix): void {
         const grid = matrix.getGrid();
 
-        const rows = grid.length;
+        const rows = grid   .length;
         const cols = grid[0].length;
 
-        this.configureGrid(rows, cols)
+        this.configureGrid(rows, cols);
 
 /*        for (let row = 0; row < grid.length; row++) {
             for (let col = 0; col < grid[row].length; col++) {
@@ -50,7 +56,7 @@ export class MatrixRenderer {
         }
 */            
     }
-
+    // Sequences
     public renderSequence(sequence: number[]): void {
         // Configure single-row grid
         this.configureGrid(1, sequence.length);
@@ -65,7 +71,7 @@ export class MatrixRenderer {
             this.container.appendChild(cell);
         }
     } 
-
+    // Triangles
     public renderPattern(pattern: string[]): void {
 
         // Removes previous results if the pattern is empty
@@ -88,14 +94,6 @@ export class MatrixRenderer {
                 this.container.appendChild(cell);
             }
         }
-
-
-    }
-
-    public render(result: Matrix | string[] | number[]): void {
-        if (result instanceof Matrix) { this.renderStandardMatrix(result); }
-        else if (this.isNumericSequence(result)) { this.renderSequence(result); }
-        else { this.renderPattern(result); }
     }
 
 
@@ -107,7 +105,7 @@ export class MatrixRenderer {
         this.container.replaceChildren();
 
         // Maximun cell calculation per axis
-        const cellWidth = this.container.clientWidth / (cols + (cols - 1) * 0.25);
+        const cellWidth  = this.container.clientWidth  / (cols + (cols - 1)  * 0.25);
         const cellHeight = this.container.clientHeight / (rows + (rows - 1 ) * 0.25);
 
         // Preserve square cells
@@ -119,11 +117,9 @@ export class MatrixRenderer {
         this.container.style.gap = `${gap}px`;
 
         this.container.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
-        this.container.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
+        this.container.style.gridTemplateRows    = `repeat(${rows}, ${cellSize}px)`;
     }
 
     // Chex whether the array contains only nymbers
-    private isNumericSequence(result: number[] | string[]): result is number[] {
-        return result.every(value => typeof value === 'number');
-    }
+    private isNumericSequence(result: number[] | string[]): result is number[] { return result.every(value => typeof value === 'number'); }
 }

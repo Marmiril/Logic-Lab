@@ -29,7 +29,7 @@ export class Matrix {
     }
 
     // Returns the current matrix.
-    public getGrid(): number[][] { return this.grid; }
+    public getGrid(): number[][] { return this.grid; }dd
 
     // Chex whether coordinates are within the matrx boundaries
     public isInside(row: number, col: number): boolean {
