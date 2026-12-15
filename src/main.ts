@@ -25,7 +25,7 @@ if (!rowsInput || !columnsInput || !generateButton || !matrixContainer || !exerc
 const renderer = new MatrixRenderer(matrixContainer);
 
 // Stores the current matrix values if exists
-let activeMatrix: Matrix | null = null;
+// let activeMatrix: Matrix | null = null;
 
 let result: Matrix | number[] | string[];
 
@@ -42,7 +42,7 @@ generateButton.addEventListener('click', () => {
                 alert('Invalid matrix dimension');
                 return;
             }   
-            result = activeMatrix = new Matrix(rows, cols);            
+            result= new Matrix(rows, cols);            
             break;
         case 'ascending':
             if (!validateDimensions([cols])) {
@@ -78,7 +78,7 @@ generateButton.addEventListener('click', () => {
 
     // Render the generated matrix
     renderer.render(result);
-    console.table(activeMatrix.getGrid()); // Inspect the generated gird
+   //  console.table(activeMatrix.getGrid()); // Inspect the generated gird
 });
 
     // Retrieve the selected exercise when the run button is clicked.
