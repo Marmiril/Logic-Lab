@@ -7,7 +7,8 @@ import {
     descendingSequence,  
     descendingTriangle,
     pyramid,
-    invertedPyramid
+    invertedPyramid,
+    diamond
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -87,6 +88,13 @@ generateButton.addEventListener('click', () => {
                 return;
             }
             result = invertedPyramid(rows);
+            break;
+        case 'diamond':
+            if (!validateDimensions([rows])) {
+                alert("Invalid matrix dimension")
+                return;
+            }
+            result = diamond(rows);
             break;
         default:
             console.warn('Unknown exercise');
