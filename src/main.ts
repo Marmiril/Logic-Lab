@@ -81,8 +81,8 @@ generateButton.addEventListener('click', () => {
             }
             result = pyramid(rows);
             break;
-        case 'inverted-pyramid':
-            if (validateDimensions([rows])) {
+        case 'invertedPyramid':
+            if (!validateDimensions([rows])) {
                 alert('Invalid matrix dimension')
                 return;
             }
@@ -90,6 +90,7 @@ generateButton.addEventListener('click', () => {
             break;
         default:
             console.warn('Unknown exercise');
+            return;
     }
 
     // Render the generated matrix
