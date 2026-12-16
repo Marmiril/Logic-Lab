@@ -3,6 +3,7 @@
  * Generates an inverted pyramid with n rows.
  */
 
+
 export function invertedPyramid(n: number): string[] {
 
     const result: string[] = [];
@@ -12,8 +13,7 @@ export function invertedPyramid(n: number): string[] {
         for (let j = n - i; j > 0; j--) { line += " "; }
         for (let k = 2 * i - 1; k > 0; k--) { line += "*"; }
         result.push(line);
-    }
-    
+    }    
     return result;
 
 
