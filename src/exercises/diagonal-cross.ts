@@ -4,7 +4,7 @@
  */
 
 export function diagonalCross(rows: number): string[] {
-    let result: string[] = [];
+    const result: string[] = [];
 
     for (let i = 0; i < rows; i++) {
         let line: string = "";

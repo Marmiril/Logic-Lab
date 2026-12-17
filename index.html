@@ -24,13 +24,21 @@
       <aside class="control-panel">
         <h2>Mother Matrix Panel</h2>
 
+        <!-- Sequences and pattern exercises -->
+        <details class="exercise-group" open>
+          <summary>Sequences &amp; Patterns</summary>
 
-
+          <!--
         <div class="exercise-config">
           <label for="exerciseSelect">EXERCISE</label>
+          details - Contenedor desplegable.
+          summary -	Encabezado sobre el que pulsamos para desplegarlo.
+          open -	Hace que la sección esté abierta inicialmente.
+          "size="11"	- Muestra las once opciones del selector simultáneamente.
+          -->
 
-          <select id="exerciseSelect">
-            <option value="standard">Standard matrix</option>
+          <select id="exerciseSelect" size="11">
+            <option value="standard">Staindard matrix</option>
             <option value="ascending">Ascending sequence</option>
             <option value="descending">Descending sequence</option>
             <option value="ascendingTriangle">Ascending Triangle</option>
@@ -43,7 +51,13 @@
             <option value="diagonalCross">Diagonal Box</option>
           </select>
 
-        </div>
+        </details>
+        <!-- Two-dimensional array exercises -->
+        <details class="exercise-group">
+          <summary>Two-dimensional Arrays</summary>
+          <p>Exercises coming soon</p>
+        </details>
+
 
         <!-- Matrix dimension controls -->
         <div class="matrix-config">
