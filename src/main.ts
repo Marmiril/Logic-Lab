@@ -43,72 +43,44 @@ generateButton.addEventListener('click', () => {
 
     switch (exercise) {
         case 'standard':
-            if (!validateDimensions([rows, cols])) {
-                alert('Invalid matrix dimension');
-                return;
-            }   
+            if (!validateDimensions([rows, cols])) { return; }   
             result= new Matrix(rows, cols);            
             break;
         case 'ascending':
-            if (!validateDimensions([cols])) {
-                alert('Invalid matrix dimension');
-                return;
-            };
+            if (!validateDimensions([cols])) { return; }
             result = ascendingSequence (cols);
             break;
         case 'descending':
-            if (!validateDimensions([cols])) {
-                alert('Invalid matrix dimension');
-                return;
-            };
+            if (!validateDimensions([cols])) { return; };
             result = descendingSequence(cols);            
             break;
         case 'ascendingTriangle':
-            if (!validateDimensions([rows])) {
-                alert('Invalid matrix dimension');
-                return;
-            };
+            if (!validateDimensions([rows])) { return; };
             result = ascendingTriangle (rows);            
             break;
         case 'descendingTriangle':
-            if (!validateDimensions([rows])) {
-                alert('Invalid matrix dimension');
-                return;
-            };
+            if (!validateDimensions([rows])) { return; }
             result = descendingTriangle(rows);
             break;
         case 'pyramid':
-            if (!validateDimensions([rows])) {
-                alert('Invalid matrix dimension')
-                return;
-            }
+            if (!validateDimensions([rows])) { return; }
             result = pyramid(rows);
             break;
         case 'invertedPyramid':
-            if (!validateDimensions([rows])) {
-                alert('Invalid matrix dimension')
-                return;
-            }
+            if (!validateDimensions([rows])) { return; }
             result = invertedPyramid(rows);
             break;
         case 'diamond':
-            if (!validateDimensions([rows])) {
-                alert("Invalid matrix dimension")
-                return;
-            }
+            if (!validateDimensions([rows])) { return; }
             result = diamond(rows);
             break;
         case 'hollowRectangle':
-            if (!validateDimensions([rows,cols])) {
-                alert("Invalid matrix dimension");
-                return;
-            }
+            if (!validateDimensions([rows,cols])) { return; }
             result = hollowRectangle(rows, cols);
             break;
         case 'checkerboard': 
-            if (validateDimensions([rows, cols])) {
-            result = checkerboard(rows, cols);                              
-            }
+            if (!validateDimensions([rows, cols])) { return; }
+            result = checkerboard(rows, cols);
             break;
         default:
             console.warn('Unknown exercise');
