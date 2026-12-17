@@ -16,9 +16,8 @@ export function diamond(n: number): string[] {
         }
         else  {
             for (let j = i - n; j > 0; j--) { line += " "; }
-for (let k = lengthy - (i - n) * 2; k > 0; k--) {
-    line += "*";
-}        }
+            for (let k = lengthy - ((i - n) * 2); k > 0; k--) { line += "*"; }            
+        }
 
         result.push(line);
 
