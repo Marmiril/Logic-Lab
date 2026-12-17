@@ -6,5 +6,6 @@ export { pyramid } from './pyramid';
 export { invertedPyramid } from './inverted-pyramid';
 export { diamond } from './diamond';
 export { hollowRectangle } from './hollow-rectangle';
+export { checkerboard } from './checkerboard';
 
 
