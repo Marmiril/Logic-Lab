@@ -6,12 +6,10 @@
 export function hollowRectangle(rows: number, cols: number): string[] {
     const result: string[] = [];
 
-    for (let i = 0; i <= rows; i++) {
+    for (let i = 0; i <= rows - 1; i++) {
         let line: string = "";
-        if (i === 0 || i === rows) { line += "*"; }
-        else { line += " "; }
-        for (let j = 0; j <= cols; j++) {
-            if (j === 0 || j === cols) { line = "*"; }
+        for (let j = 0; j <= cols - 1; j++) {
+            if (j === 0 || i === 0 || j === cols - 1 || i === rows - 1) { line += "*"; }
             else { line += " "; }
         }
         result.push(line);

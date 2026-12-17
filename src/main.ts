@@ -8,7 +8,8 @@ import {
     descendingTriangle,
     pyramid,
     invertedPyramid,
-    diamond
+    diamond,
+    hollowRectangle
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -95,6 +96,13 @@ generateButton.addEventListener('click', () => {
                 return;
             }
             result = diamond(rows);
+            break;
+        case 'hollowRectangle':
+            if (!validateDimensions([rows,cols])) {
+                alert("Invalid matrix dimension");
+                return;
+            }
+            result = hollowRectangle(rows, cols);
             break;
         default:
             console.warn('Unknown exercise');
