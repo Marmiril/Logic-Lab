@@ -10,7 +10,8 @@ import {
     invertedPyramid,
     diamond,
     hollowRectangle,
-    checkerboard
+    checkerboard,
+    diagonalCross
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -81,6 +82,10 @@ generateButton.addEventListener('click', () => {
         case 'checkerboard': 
             if (!validateDimensions([rows, cols])) { return; }
             result = checkerboard(rows, cols);
+            break;
+        case 'diagonalCross' :
+            if (!validateDimensions([rows])) { return; }
+            result = diagonalCross(rows);
             break;
         default:
             console.warn('Unknown exercise');
