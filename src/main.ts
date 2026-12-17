@@ -109,7 +109,6 @@ generateButton.addEventListener('click', () => {
             if (validateDimensions([rows, cols])) {
             result = checkerboard(rows, cols);                              
             }
-
             break;
         default:
             console.warn('Unknown exercise');
