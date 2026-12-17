@@ -101,3 +101,31 @@
   padding-top: 1.5rem;
   border-top: 1px solid #475569;
 }
+
+/* Collapsible exercise groups */
+.exercise-group {
+  border: 1px;
+  border-radius: 0.4rem;
+  background-color: #0f172a;
+  overflow: hidden;
+}
+
+/* Collapisble section header */
+.exercise-group summary {
+  padding: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.exercise-group summary:hover {
+  background-color: #334155;
+}
+
+/* Exercise selection list */
+.exercise-group select {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
