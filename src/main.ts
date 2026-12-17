@@ -9,7 +9,8 @@ import {
     pyramid,
     invertedPyramid,
     diamond,
-    hollowRectangle
+    hollowRectangle,
+    checkerboard
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -104,6 +105,12 @@ generateButton.addEventListener('click', () => {
             }
             result = hollowRectangle(rows, cols);
             break;
+        case 'checkerboard': 
+            if (validateDimensions([rows, cols])) {
+            result = checkerboard(rows, cols);                              
+            }
+
+            break;
         default:
             console.warn('Unknown exercise');
             return;
@@ -127,7 +134,9 @@ function validateDimensions(dimensions: number[]): boolean {
         const value = dimensions[i];
 
         // Reject invalid dimensions
-        if (!Number.isInteger(value) || value < 1 || value > 20) { return false; }
+        if (!Number.isInteger(value) || value < 1 || value > 20) {
+            alert("Invalid matrix dimension");
+            return false; }
     }
     return true;
 }
