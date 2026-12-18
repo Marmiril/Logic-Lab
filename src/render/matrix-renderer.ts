@@ -73,7 +73,7 @@ export class MatrixRenderer {
         }
     } 
     // Triangles
-    public renderPattern(pattern: string[]): void {
+    public renderPattern(pattern: string[] | number[][]): void {
 
         // Removes previous results if the pattern is empty
         if (pattern.length === 0) { this.container.replaceChildren();
@@ -91,7 +91,7 @@ export class MatrixRenderer {
             for(let col = 0; col < cols; col++) {
                 const cell = document.createElement('div');
                 cell.classList.add('matrix-cell');
-                cell.textContent = pattern[row][col] ?? '';
+                cell.textContent = String(pattern[row][col] ?? '');
                 this.container.appendChild(cell);
             }
         }
