@@ -17,7 +17,6 @@ export class MatrixRenderer {
     public render(result: Matrix | string[] | number[] | number[][]): void {
         if      (result instanceof Matrix)       { this.renderStandardMatrix(result); }
         else if (this.isNumericSequence(result)) { this.renderSequence(result);       }
-        else if ()
         else                                     { this.renderPattern(result);        }
     }
 
