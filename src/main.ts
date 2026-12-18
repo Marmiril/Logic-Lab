@@ -33,7 +33,7 @@ const renderer = new MatrixRenderer(matrixContainer);
 // Stores the current matrix values if exists
 // let activeMatrix: Matrix | null = null;
 
-let result: Matrix | number[] | string[];
+let result: Matrix | number[] | string[] | number[][];
 
 // Retrieve matrix dimesions when the button is clicked
 generateButton.addEventListener('click', () => {
