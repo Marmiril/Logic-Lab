@@ -17,6 +17,7 @@ export class MatrixRenderer {
     public render(result: Matrix | string[] | number[] | number[][]): void {
         if      (result instanceof Matrix)       { this.renderStandardMatrix(result); }
         else if (this.isNumericSequence(result)) { this.renderSequence(result);       }
+        else if ()
         else                                     { this.renderPattern(result);        }
     }
 
@@ -121,5 +122,5 @@ export class MatrixRenderer {
     }
 
     // Chex whether the array contains only nymbers
-    private isNumericSequence(result: number[] | string[]): result is number[] { return result.every(value => typeof value === 'number'); }
+    private isNumericSequence(result: number[] | string[] | number[][]): result is number[] { return result.every(value => typeof value === 'number'); }
 }
