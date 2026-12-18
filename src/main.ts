@@ -11,7 +11,8 @@ import {
     diamond,
     hollowRectangle,
     checkerboard,
-    diagonalCross
+    diagonalCross,
+    sequentialMatrix
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -86,6 +87,10 @@ generateButton.addEventListener('click', () => {
         case 'diagonalCross' :
             if (!validateDimensions([rows])) { return; }
             result = diagonalCross(rows);
+            break;
+        case 'sequentialMatrix':
+            if (!validateDimensions([rows, cols])) { return; }
+            result = sequentialMatrix(rows, cols);
             break;
         default:
             console.warn('Unknown exercise');

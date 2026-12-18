@@ -8,5 +8,6 @@ export { diamond } from './diamond';
 export { hollowRectangle } from './hollow-rectangle';
 export { checkerboard } from './checkerboard';
 export { diagonalCross } from './diagonal-cross';
+export { sequentialMatrix } from './sequential-matrix';
 
 
