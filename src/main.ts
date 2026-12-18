@@ -12,7 +12,8 @@ import {
     hollowRectangle,
     checkerboard,
     diagonalCross,
-    sequentialMatrix
+    sequentialMatrix,
+    columnWiseMatrix
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -92,6 +93,10 @@ generateButton.addEventListener('click', () => {
         case 'sequentialMatrix':
             if (!validateDimensions([rows, cols])) { return; }
             result = sequentialMatrix(rows, cols);
+            break;
+        case 'columnWiseMatrix':
+            if (!validateDimensions([rows, cols])) { return; }
+            result = columnWiseMatrix(rows, cols);
             break;
         default:
             console.warn('Unknown exercise');

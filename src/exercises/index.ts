@@ -9,5 +9,6 @@ export { hollowRectangle } from './hollow-rectangle';
 export { checkerboard } from './checkerboard';
 export { diagonalCross } from './diagonal-cross';
 export { sequentialMatrix } from './sequential-matrix';
+export { columnWiseMatrix } from './column-wise-matrix';
 
 
