@@ -14,7 +14,7 @@ export class MatrixRenderer {
     
     constructor(container: HTMLElement) { this.container = container; }
 
-    public render(result: Matrix | string[] | number[]): void {
+    public render(result: Matrix | string[] | number[] | number[][]): void {
         if      (result instanceof Matrix)       { this.renderStandardMatrix(result); }
         else if (this.isNumericSequence(result)) { this.renderSequence(result);       }
         else                                     { this.renderPattern(result);        }
