@@ -13,7 +13,8 @@ import {
     checkerboard,
     diagonalCross,
     sequentialMatrix,
-    columnWiseMatrix
+    columnWiseMatrix,
+    snakeMatrix
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -97,6 +98,10 @@ generateButton.addEventListener('click', () => {
         case 'columnWiseMatrix':
             if (!validateDimensions([rows, cols])) { return; }
             result = columnWiseMatrix(rows, cols);
+            break;
+        case 'snakeMatrix':
+            if (!validateDimensions([rows, cols])) { return; }
+            result = snakeMatrix(rows, cols);
             break;
         default:
             console.warn('Unknown exercise');
