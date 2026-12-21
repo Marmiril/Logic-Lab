@@ -11,5 +11,6 @@ export { diagonalCross } from './diagonal-cross';
 export { sequentialMatrix } from './sequential-matrix';
 export { columnWiseMatrix } from './column-wise-matrix';
 export { snakeMatrix } from './snake-matrix';
+export { identityMatrix } from ',/identity-matrix';
 
 
