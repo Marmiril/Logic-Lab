@@ -14,7 +14,8 @@ import {
     diagonalCross,
     sequentialMatrix,
     columnWiseMatrix,
-    snakeMatrix
+    snakeMatrix,
+    identityMatrix
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -102,6 +103,10 @@ generateButton.addEventListener('click', () => {
         case 'snakeMatrix':
             if (!validateDimensions([rows, cols])) { return; }
             result = snakeMatrix(rows, cols);
+            break;
+        case 'identityMatrix':
+            if(!validateDimensions([rows])) { return; }
+            result = identityMatrix(rows);
             break;
         default:
             console.warn('Unknown exercise');
