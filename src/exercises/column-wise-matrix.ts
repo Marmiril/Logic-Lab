@@ -1,8 +1,8 @@
 export function columnWiseMatrix(rows: number, cols: number): number[][] {
     return Array.from(
-        { length: cols },
+        { length: rows },
         (_, i) => Array.from(
-            { length: rows },
+            { length: cols },
             (_, j) => j * rows + i + 1
         )
     );
