@@ -1,10 +1,11 @@
 export function mirrorSequentialMatrix(rows: number, cols: number): number[][] {
-   let total = rows * cols;
-    return Array.from ( 
+    const total = rows * cols
+    return Array.from(
+        
         { length: rows },
-        (_, i) => Array.from(
-            { length: cols }, 
-            (_, j) => j = total--
+        () => Array.from(
+            { length: cols },
+            () => total-- 
         )
     );
 }

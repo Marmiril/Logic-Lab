@@ -17,7 +17,7 @@ import {
     snakeMatrix,
     identityMatrix,
     invertedIdentityMatrix,
-    mirrorSequentialMatrix,
+    invertedMirrorSequentialMatrix,
     mirrorColumnWiseMatrix
  } from './exercises';
 
@@ -115,9 +115,9 @@ generateButton.addEventListener('click', () => {
             if (!validateDimensions([rows])) { return; }
             result = invertedIdentityMatrix(rows);
             break;
-        case 'mirrorSequentialMatrix':
+        case 'invertedMirrorSequentialMatrix':
             if (!validateDimensions([rows, cols])) { return; }
-            result = mirrorSequentialMatrix(rows, cols);
+            result = invertedMirrorSequentialMatrix(rows, cols);
             break;
         case 'mirrorColumnWiseMatrix':
             if (!validateDimensions([rows, cols])) { return; }
