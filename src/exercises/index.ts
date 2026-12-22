@@ -17,5 +17,6 @@ export { invertedMirrorSequentialMatrix } from './inverted-mirror-sequential-mat
 export { mirrorColumnWiseMatrix } from './mirror-column-wise-matrix';
 export { mirrorSequentialMatrix } from './mirror-sequential-matrix';
 export { invertedSequentialMatrix } from './inverted-sequential-matrix';
+export { invertedColumnWiseMatrix } from './inverted-column-wise-matrix'
 
 
