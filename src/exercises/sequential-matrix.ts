@@ -1,8 +1,8 @@
 export function sequentialMatrix(rows: number, cols: number): number[][] {
-    let value = 1;
+
     return Array.from( { length: rows }, 
-        () => Array.from( { length: cols },
-            () => value++
+        (_, i) => Array.from( { length: cols },
+            (_, j) => i * cols + j + 1
         )
     );
 }
