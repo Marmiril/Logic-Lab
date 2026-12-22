@@ -19,7 +19,8 @@ import {
     invertedIdentityMatrix,
     invertedMirrorSequentialMatrix,
     mirrorColumnWiseMatrix,
-    mirrorSequentialMatrix
+    mirrorSequentialMatrix,
+    invertedSequentialMatrix
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -127,6 +128,10 @@ generateButton.addEventListener('click', () => {
         case 'mirrorSequentialMatrix':
             if (!validateDimensions([rows, cols])) { return; }
             result = mirrorSequentialMatrix(rows, cols);
+            break;
+        case 'invertedSequentialMatrix': 
+            if (!validateDimensions([rows, cols])) { return; }
+            result = invertedSequentialMatrix(rows, cols);
             break;
         default:
             console.warn('Unknown exercise');
