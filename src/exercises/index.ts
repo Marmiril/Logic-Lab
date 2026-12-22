@@ -15,5 +15,6 @@ export { identityMatrix } from './identity-matrix';
 export { invertedIdentityMatrix } from './inverted-identity-matrix';
 export { invertedMirrorSequentialMatrix } from './inverted-mirror-sequential-matrix';
 export { mirrorColumnWiseMatrix } from './mirror-column-wise-matrix';
+export { mirrorSequentialMatrix } from './mirror-sequential-matrix';
 
 
