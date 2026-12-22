@@ -1,10 +1,19 @@
 export function invertedMirrorSequentialMatrix(rows: number, cols: number): number[][] {
-   let total = rows * cols;
+  /*
+    let total = rows * cols;
     return Array.from ( 
         { length: rows },
         (_, i) => Array.from(
             { length: cols }, 
             (_, j) => j = total--
+        )
+    );
+    */
+    return Array.from(
+        { length: rows },
+        (_, i) => Array.from(
+            { length: cols},
+            (_, j) => cols * cols - j - i * cols
         )
     );
 }
