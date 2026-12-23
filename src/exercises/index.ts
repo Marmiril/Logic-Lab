@@ -19,5 +19,6 @@ export { mirrorSequentialMatrix } from './mirror-sequential-matrix';
 export { invertedSequentialMatrix } from './inverted-sequential-matrix';
 export { invertedColumnWiseMatrix } from './inverted-column-wise-matrix';
 export { invertedMirrorColumnWiseMatrix } from './inverted-mirror-column-wise-matrix';
+export { mirrorSnakeMatrix } from './mirror-snake-matrix';
 
 
