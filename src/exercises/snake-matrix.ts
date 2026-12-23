@@ -1,4 +1,5 @@
 export function snakeMatrix(rows: number, cols: number): number[][] {
+    /*
     const matrix: number[][] = [];
     let value = 1;
 
@@ -11,4 +12,16 @@ export function snakeMatrix(rows: number, cols: number): number[][] {
         //matrix.push(row);
     }
     return matrix;
+    */
+
+    return Array.from(
+        { length: rows },
+        (_, i) => Array.from(
+            { length: cols },
+            (_, j) => {
+                if (i % 2 === 0) { return  i * cols + j + 1; }
+                else { return  i * cols + cols - j; }
+            }
+        )
+    );
 }
