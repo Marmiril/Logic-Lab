@@ -3,7 +3,7 @@ export function invertedMirrorColumnWiseMatrix(rows: number, cols: number): numb
         { length: rows },
         (_, i) => Array.from(
             { length: cols },
-            (_, j) => j
+            (_, j) => (rows * cols) - i - (cols * j)
         )
     );
 }
