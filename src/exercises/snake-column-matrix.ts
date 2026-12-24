@@ -8,5 +8,5 @@ export function snakeColumnMatrix(rows: number, cols: number): number [][] {
                 else { return (j * rows) + (cols - i); }
             }
         )
-    )
+    );
 }
