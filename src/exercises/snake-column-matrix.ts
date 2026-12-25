@@ -5,7 +5,7 @@ export function snakeColumnMatrix(rows: number, cols: number): number [][] {
             { length: cols },
             (_, j) => {
                 if (j % 2 === 0) { return (i + 1) + j * rows; }
-                else { return (j * rows) + (cols - i); }
+                else { return (j * rows) + (rows - i); }
             }
         )
     );
