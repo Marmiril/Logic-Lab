@@ -5,7 +5,7 @@ export function mirrorSnakeColumnMatrix(rows: number, cols: number) {
             { length: cols },
             (_, j) => {
                 if (j % 2 === 0) { return ((cols - j) * rows) - i; }
-                else { return (i + 1) ;}
+                else { return (i + 1) + rows * (cols - j - 1);}
             }
         )
     );
