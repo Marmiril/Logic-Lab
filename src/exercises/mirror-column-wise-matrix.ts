@@ -3,7 +3,7 @@ export function mirrorColumnWiseMatrix(rows: number, cols: number): number[][] {
         { length: rows },
         (_, i) => Array.from(
             { length: cols },
-            (_, j) => rows * cols - (rows - i + cols * j) + 1
+            (_, j) => (rows * cols) - (rows - i - 1) - j * rows
         )
     );
 }
