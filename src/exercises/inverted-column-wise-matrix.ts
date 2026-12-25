@@ -3,7 +3,7 @@ export function invertedColumnWiseMatrix(rows: number, cols: number): number[][]
         { length: rows },
         (_,i) => Array.from(
             { length: cols },
-            (_, j) => (rows - i) + j * cols
+            (_, j) => (rows - i) + j * rows
         )
     );
 }
