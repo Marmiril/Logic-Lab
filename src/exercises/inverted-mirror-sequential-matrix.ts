@@ -13,7 +13,7 @@ export function invertedMirrorSequentialMatrix(rows: number, cols: number): numb
         { length: rows },
         (_, i) => Array.from(
             { length: cols},
-            (_, j) => cols * cols - j - i * cols
+            (_, j) => (rows * cols) - j - (i * cols) 
         )
     );
 }
