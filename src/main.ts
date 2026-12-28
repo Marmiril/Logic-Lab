@@ -28,7 +28,8 @@ import {
     invertedMirrorSnakeMatrix,
     snakeColumnMatrix,
     mirrorSnakeColumnMatrix,
-    invertedMirrorSnakeColumnMatrix
+    invertedMirrorSnakeColumnMatrix,
+    invertedSnakeColumnMatrix
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -63,33 +64,34 @@ generateButton.addEventListener('click', () => {
     const exercise = document.querySelector<HTMLSelectElement>('.exercise-group[open] select')?.value;
 
     switch (exercise) {
-        case 'standard':                        result= new Matrix                     (rows, cols);  break;
-        case 'ascending':                       result = ascendingSequence                   (cols);  break;
-        case 'descending':                      result = descendingSequence                  (cols);  break;
-        case 'ascendingTriangle':               result = ascendingTriangle             (rows)      ;  break;
-        case 'descendingTriangle':              result = descendingTriangle            (rows)      ;  break;
-        case 'pyramid':                         result = pyramid                       (rows)      ;  break;
-        case 'invertedPyramid':                 result = invertedPyramid               (rows)      ;  break;
-        case 'diamond':                         result = diamond                       (rows)      ;  break;
-        case 'hollowRectangle':                 result = hollowRectangle               (rows, cols);  break;
-        case 'checkerboard':                    result = checkerboard                  (rows, cols);  break;
-        case 'diagonalCross':                   result = diagonalCross                 (rows)      ;  break;
-        case 'sequentialMatrix':                result = sequentialMatrix              (rows, cols);  break;
-        case 'columnWiseMatrix':                result = columnWiseMatrix              (rows, cols);  break;
-        case 'snakeMatrix':                     result = snakeMatrix                   (rows, cols);  break;
-        case 'identityMatrix':                  result = identityMatrix                (rows)      ;  break;
-        case 'invertedIdentityMatrix':          result = invertedIdentityMatrix        (rows)      ;  break;
-        case 'invertedMirrorSequentialMatrix':  result = invertedMirrorSequentialMatrix(rows, cols);  break;
-        case 'mirrorColumnWiseMatrix':          result = mirrorColumnWiseMatrix        (rows, cols);  break;
-        case 'mirrorSequentialMatrix':          result = mirrorSequentialMatrix        (rows, cols);  break;
-        case 'invertedSequentialMatrix':        result = invertedSequentialMatrix      (rows, cols);  break;
-        case 'invertedColumnWiseMatrix':        result = invertedColumnWiseMatrix      (rows, cols);  break;
-        case 'invertedMirrorColumnWiseMatrix':  result = invertedMirrorColumnWiseMatrix(rows, cols);  break;
-        case 'mirrorSnakeMatrix':               result = mirrorSnakeMatrix             (rows, cols);  break;
-        case 'invertedSnakeMatrix':             result = invertedSnakeMatrix           (rows, cols);  break;
-        case 'invertedMirrorSnakeMatrix':       result = invertedMirrorSnakeMatrix     (rows, cols);  break;
-        case 'snakeColumnMatrix':               result = snakeColumnMatrix             (rows, cols);  break;
-        case 'mirrorSnakeColumnMatrix':         result = mirrorSnakeColumnMatrix       (rows, cols);  break;
+        case 'standard':                        result= new Matrix                      (rows, cols); break;
+        case 'ascending':                       result = ascendingSequence                    (cols); break;
+        case 'descending':                      result = descendingSequence                   (cols); break;
+        case 'ascendingTriangle':               result = ascendingTriangle              (rows)      ; break;
+        case 'descendingTriangle':              result = descendingTriangle             (rows)      ; break;
+        case 'pyramid':                         result = pyramid                        (rows)      ; break;
+        case 'invertedPyramid':                 result = invertedPyramid                (rows)      ; break;
+        case 'diamond':                         result = diamond                        (rows)      ; break;
+        case 'hollowRectangle':                 result = hollowRectangle                (rows, cols); break;
+        case 'checkerboard':                    result = checkerboard                   (rows, cols); break;
+        case 'diagonalCross':                   result = diagonalCross                  (rows)      ; break;
+        case 'sequentialMatrix':                result = sequentialMatrix               (rows, cols); break;
+        case 'columnWiseMatrix':                result = columnWiseMatrix               (rows, cols); break;
+        case 'snakeMatrix':                     result = snakeMatrix                    (rows, cols); break;
+        case 'identityMatrix':                  result = identityMatrix                 (rows)      ; break;
+        case 'invertedIdentityMatrix':          result = invertedIdentityMatrix         (rows)      ; break;
+        case 'invertedMirrorSequentialMatrix':  result = invertedMirrorSequentialMatrix (rows, cols); break;
+        case 'mirrorColumnWiseMatrix':          result = mirrorColumnWiseMatrix         (rows, cols); break;
+        case 'mirrorSequentialMatrix':          result = mirrorSequentialMatrix         (rows, cols); break;
+        case 'invertedSequentialMatrix':        result = invertedSequentialMatrix       (rows, cols); break;
+        case 'invertedColumnWiseMatrix':        result = invertedColumnWiseMatrix       (rows, cols); break;
+        case 'invertedMirrorColumnWiseMatrix':  result = invertedMirrorColumnWiseMatrix (rows, cols); break;
+        case 'mirrorSnakeMatrix':               result = mirrorSnakeMatrix              (rows, cols); break;
+        case 'invertedSnakeMatrix':             result = invertedSnakeMatrix            (rows, cols); break;
+        case 'invertedMirrorSnakeMatrix':       result = invertedMirrorSnakeMatrix      (rows, cols); break;
+        case 'snakeColumnMatrix':               result = snakeColumnMatrix              (rows, cols); break;
+        case 'mirrorSnakeColumnMatrix':         result = mirrorSnakeColumnMatrix        (rows, cols); break;
+        case 'invertedSnakeColumnMatrix':       result = invertedSnakeColumnMatrix      (rows, cols); break;
         case 'invertedMirrorSnakeColumnMatrix': result = invertedMirrorSnakeColumnMatrix(rows, cols); break;
         default:
             console.warn('Unknown exercise');
