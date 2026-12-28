@@ -30,7 +30,8 @@ import {
     mirrorSnakeColumnMatrix,
     invertedMirrorSnakeColumnMatrix,
     invertedSnakeColumnMatrix,
-    concentricMatrix
+    concentricMatrix,
+    excentricMatrix
  } from './exercises';
 
 // Retrieve matrix dimensions inputs from the DOM.
@@ -95,6 +96,7 @@ generateButton.addEventListener('click', () => {
         case 'invertedSnakeColumnMatrix':       result = invertedSnakeColumnMatrix      (rows, cols); break;
         case 'invertedMirrorSnakeColumnMatrix': result = invertedMirrorSnakeColumnMatrix(rows, cols); break;
         case 'concentricMatrix':                result = concentricMatrix               (rows, cols); break;
+        case 'excentricMatrix':                 result = excentricMatrix                (rows, cols); break;
         default:
             console.warn('Unknown exercise');
             return;
