@@ -3,7 +3,12 @@ export function concentricMatrix(rows: number, cols: number): number [][] {
         { length: rows },
         (_, i) => Array.from(
             { length: cols },
-            (_, j) => j + i + 1
+            (_, j) => Math.min(
+                i, 
+                j,
+                rows - i - 1,
+                cols - j - 1
+            ) + 1
         )
     );
 }
