@@ -25,4 +25,6 @@ export { invertedMirrorSnakeMatrix } from './inverted-mirror-snake-matrix';
 export { snakeColumnMatrix } from './snake-column-matrix';
 export { mirrorSnakeColumnMatrix } from './mirror-snake-column-matrix';
 
+export { invertedMirrorSnakeColumnMatrix } from './inverted-mirror-snake-column-wise-matrix';
+
 
